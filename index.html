@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de redes - Infraestructura tecnológica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores y estilos */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --medium-color: #e9ecef;
+            --dark-color: #212529;
+            --text-color: #333333;
+            --text-light: #6c757d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        /* Header y navegación */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: white;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--medium-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        /* Sección de conceptos básicos */
+        .concepts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .concept-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .concept-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .concept-card h3 i {
+            margin-right: 0.5rem;
+        }
+
+        /* Sección de características del SO */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-card h3 i {
+            margin-right: 0.5rem;
+        }
+
+        /* Sección de organizaciones */
+        .organizations {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .org-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            width: 250px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .org-card:hover {
+            transform: scale(1.05);
+        }
+
+        .org-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Sección de protocolos */
+        .protocols-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .protocol-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
+        }
+
+        .protocol-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .protocol-card ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .protocol-card li {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        /* Sección de medios de transmisión */
+        .transmission-media {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .media-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .media-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .media-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .media-card ul {
+            list-style-position: inside;
+        }
+
+        .media-card li {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        /* Sección de conclusiones */
+        .conclusions {
+            background-color: var(white);
+            color: white;
+        }
+
+        .conclusions .section-title h2 {
+            color: bkack;
+        }
+
+        .conclusions .section-title h2::after {
+            background-color: var(--primary-color);
+        }
+
+        .conclusion-points {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .conclusion-points p {
+            margin-bottom: 1.5rem;
+            text-align: left;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 5px;
+            color: black;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+                display: none;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .protocols-container {
+                flex-direction: column;
+            }
+
+            .protocol-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Redesy<span>networking</span></div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#introduccion">Introducción</a></li>
+                        <li><a href="#conceptos-basicos">Conceptos Básicos</a></li>
+                        <li><a href="#sistema-operativo">Sistema Operativo</a></li>
+                        <li><a href="#organizaciones">Organizaciones</a></li>
+                        <li><a href="#protocolos">Protocolos</a></li>
+                        <li><a href="#medios-transmision">Medios de Transmisión</a></li>
+                        <li><a href="#conclusiones">Conclusiones</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu" id="mobile-menu">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Fundamentos de redes para infraestructura tecnológica</h1>
+            <p>Consolidación de conceptos esenciales para el alistamiento de infraestructura en la fase de implantación tecnológica</p>
+            <div>
+                <a href="#conceptos-basicos" class="btn">Conceptos básicos</a>
+                <a href="#sistema-operativo" class="btn btn-secondary">Sistema operativo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section id="introduccion">
+        <div class="container">
+            <div class="section-title">
+                <h2>Introducción</h2>
+            </div>
+            <div class="intro-content">
+                <p>El proceso de implantación de cualquier solución tecnológica es crítico para el éxito operativo de una organización. Una fase fundamental dentro de este proceso es el <strong>alistamiento de la infraestructura</strong>, que consiste en la preparación, configuración y puesta a punto de todos los componentes hardware y software necesarios antes de que la solución entre en funcionamiento.</p>
+                <p>En este contexto, las <strong>redes y el networking</strong> se erigen como la columna vertebral que permite la comunicación, la integración de servicios y el flujo de datos. Este informe tiene como objetivo consolidar los conceptos esenciales de redes requeridos durante el alistamiento, con un enfoque específico en los criterios de selección del sistema operativo, los organismos reguladores, las familias de protocolos y los medios de transmisión.</p>
+                <p>Una comprensión profunda de estos elementos es indispensable para garantizar una implantación robusta, segura y escalable que satisfaga las necesidades actuales y futuras de la organización.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conceptos básicos -->
+    <section id="conceptos-basicos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conceptos básicos de redes para el alistamiento</h2>
+            </div>
+            <div class="concepts-container">
+                <div class="concept-card">
+                    <h3><i class="fas fa-sitemap"></i> Topologías de red</h3>
+                    <p>Configuración física o lógica de una red de computadoras. Las más comunes incluyen estrella, anillo, malla y bus. La elección afecta el rendimiento, escalabilidad y tolerancia a fallos.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-address-card"></i> Direccionamiento IP</h3>
+                    <p>Sistema de identificación único para dispositivos en una red. Incluye IPv4 (32 bits) e IPv6 (128 bits). Esencial para la configuración de subredes, VLANs y enrutamiento.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-network-wired"></i> Modelo cliente-servidor</h3>
+                    <p>Arquitectura donde los clientes solicitan servicios y los servidores los proporcionan. Fundamental para entender cómo se estructuran la mayoría de las aplicaciones empresariales.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-shield-alt"></i> Seguridad de red</h3>
+                    <p>Conjunto de políticas y prácticas para prevenir y monitorear el acceso no autorizado, mal uso o modificación de una red informática y sus recursos.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-exchange-alt"></i> Conmutación y enrutamiento</h3>
+                    <p>La conmutación conecta dispositivos dentro de una misma red, mientras que el enrutamiento conecta redes diferentes. Esencial para el diseño de infraestructura escalable.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-broadcast-tower"></i> DNS y Resolución de nombres</h3>
+                    <p>Sistema de nomenclatura que traduce nombres de dominio legibles por humanos en direcciones IP numéricas. Crítico para la accesibilidad de servicios.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-dharmachakra"></i> DHCP</h3>
+                    <p>Protocolo de configuración dinámica de host que asigna automáticamente direcciones IP a dispositivos en una red, simplificando la administración.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-fire"></i> Firewalls</h3>
+                    <p>Sistema de seguridad de red que monitorea y controla el tráfico entrante y saliente según las reglas de seguridad establecidas. Barrera fundamental entre redes confiables y no confiables.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-user-shield"></i> VLANs</h3>
+                    <p>Redes locales virtuales que permiten segmentar una red física en múltiples redes lógicas, mejorando la seguridad y el rendimiento mediante el aislamiento de tráfico.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-tachometer-alt"></i> QoS (Calidad de Servicio)</h3>
+                    <p>Capacidad de priorizar tipos específicos de tráfico en la red para garantizar un rendimiento óptimo para aplicaciones críticas como voz y video.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-cloud"></i> Redes cloud e híbridas</h3>
+                    <p>Entornos que combinan infraestructura on-premise con servicios en la nube, requiriendo consideraciones especiales de conectividad, seguridad y rendimiento.</p>
+                </div>
+                <div class="concept-card">
+                    <h3><i class="fas fa-wifi"></i> Redes inalámbricas</h3>
+                    <p>Tecnologías como Wi-Fi que permiten la conectividad sin cables, requiriendo consideraciones especiales de seguridad, cobertura e interferencia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema Operativo -->
+    <section id="sistema-operativo">
+        <div class="container">
+            <div class="section-title">
+                <h2>Características del sistema operativo</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><i class="fas fa-network-wired"></i> Soporte de protocolos</h3>
+                    <p>Debe incluir soporte nativo y optimizado para pilas de protocolos como TCP/IP, incluyendo configuraciones avanzadas de IP dinámica (DHCP), resolución de nombres (DNS) y soporte para IPv6. La compatibilidad con protocolos de enrutamiento como OSPF o BGP es un valor añadido en entornos corporativos.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-shield-alt"></i> Seguridad integrada</h3>
+                    <p>Es fundamental un firewall integrado, soporte para redes privadas virtuales (VPNs - IPsec, SSL), control de acceso basado en políticas, y mecanismos de cifrado para datos en tránsito y en reposo. La capacidad de implementar sistemas de detección de intrusos (IDS) y prevención (IPS) también es crucial.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-tools"></i> Administración y monitoreo</h3>
+                    <p>Debe ofrecer utilidades de línea de comandos (ej. ping, tracert, ipconfig/ifconfig, netstat) e interfaces gráficas para la configuración y el diagnóstico de la conectividad de red. Herramientas de monitoreo de rendimiento y análisis de tráfico son esenciales para el mantenimiento proactivo.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-chart-line"></i> Estabilidad y escalabilidad</h3>
+                    <p>El SO debe ser estable para garantizar un tiempo de actividad (uptime) elevado y capaz de escalar en rendimiento para manejar un aumento en el tráfico de red y la carga de conexiones. La capacidad de manejar múltiples interfaces de red y enlaces de alta velocidad es fundamental.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-plug"></i> Compatibilidad con controladores</h3>
+                    <p>Debe contar con controladores (drivers) actualizados y estables para las tarjetas de interfaz de red (NIC) y otros componentes de networking del hardware donde se instale. El soporte para tecnologías avanzadas como SR-IOV o RDMA puede ser necesario en entornos de alto rendimiento.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-server"></i> Virtualización y contenedores</h3>
+                    <p>En entornos modernos, el soporte para hipervisores (ej., Hyper-V, KVM) o plataformas de contenedores (ej., Docker) es crucial para la consolidación de servidores y el despliegue ágil de aplicaciones. La capacidad de crear redes virtuales aisladas es un requisito fundamental.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizaciones -->
+    <section id="organizaciones">
+        <div class="container">
+            <div class="section-title">
+                <h2>Organizaciones de estandarización</h2>
+            </div>
+            <div class="organizations">
+                <div class="org-card">
+                    <h3>IEEE</h3>
+                    <p>Institute of Electrical and Electronics Engineers. Desarrolla estándares para redes de área local y metropolitana. Su comité IEEE 802 es responsable de estándares como Ethernet (802.3) y Wi-Fi (802.11).</p>
+                </div>
+                <div class="org-card">
+                    <h3>IETF</h3>
+                    <p>Internet Engineering Task Force. Es la organización más importante para los estándares de Internet. Desarrolla y promueve protocolos voluntarios, especialmente aquellos que componen la suite TCP/IP. Sus documentos se publican como RFC (Request for Comments).</p>
+                </div>
+                <div class="org-card">
+                    <h3>ISO</h3>
+                    <p>International Organization for Standardization. Creó el modelo de referencia OSI (Open Systems Interconnection), un marco conceptual que divide las funciones de red en siete capas. Aunque no se implementa directamente, es fundamental para la enseñanza.</p>
+                </div>
+                <div class="org-card">
+                    <h3>ITU</h3>
+                    <p>International Telecommunication Union. Agencia de las Naciones Unidas que establece estándares globales para las telecomunicaciones, incluyendo tecnologías de transmisión y comunicación de datos a larga distancia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protocolos -->
+    <section id="protocolos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Familias de protocolos</h2>
+            </div>
+            <div class="protocols-container">
+                <div class="protocol-card">
+                    <h3>Modelo TCP/IP</h3>
+                    <p>Es el conjunto de protocolos en el que se fundamenta Internet actual. Es un modelo práctico y ampliamente implementado, compuesto por cuatro o cinco capas (en lugar de las siete del OSI).</p>
+                    <ul>
+                        <li>Se basa en los protocolos <strong>TCP</strong> (orientado a la conexión, fiable, con control de flujo y errores) y <strong>IP</strong> (encargado del direccionamiento y enrutamiento lógico de los paquetes).</li>
+                        <li>Es la base de todos los servicios modernos de Internet (web, email, streaming).</li>
+                        <li>Filosofía: "End-to-end principle", donde la inteligencia reside en los extremos de la comunicación (los hosts), y la red es simple y solo se encarga de forwardear paquetes.</li>
+                        <li>En la práctica, es el estándar de facto en todas las redes modernas.</li>
+                    </ul>
+                </div>
+                <div class="protocol-card">
+                    <h3>Modelo OSI</h3>
+                    <p>Es un modelo teórico creado por la ISO para estandarizar y guiar el diseño de sistemas de comunicación. Divide el proceso de comunicación en siete capas abstractas.</p>
+                    <ul>
+                        <li>Proporciona un marco de referencia universal para entender las interacciones entre diferentes tecnologías.</li>
+                        <li>Las siete capas son: Física, Enlace de Datos, Red, Transporte, Sesión, Presentación y Aplicación.</li>
+                        <li>Rara vez se implementa en su totalidad, pero es invaluable como herramienta pedagógica.</li>
+                        <li>Filosofía: Separación estricta de responsabilidades, donde cada capa ofrece servicios a la capa superior y solicita servicios a la capa inferior.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medios de transmisión -->
+    <section id="medios-transmision">
+        <div class="container">
+            <div class="section-title">
+                <h2>Medios de transmisión</h2>
+            </div>
+            <div class="transmission-media">
+                <div class="media-card">
+                    <h3>Medios guiados (Alineados)</h3>
+                    <p>Utilizan un medio físico sólido para conducir (guiar) las señales.</p>
+                    <ul>
+                        <li><strong>Par Trenzado (UTP/FTP):</strong> El más común en redes LAN (categorías 5e, 6, 6A). Económico y flexible, adecuado para distancias cortas y medias.</li>
+                        <li><strong>Cable Coaxial:</strong> Usado principalmente para televisión por cable y en algunas conexiones de banda ancha. Ofrece mejor blindaje que el par trenzado.</li>
+                        <li><strong>Fibra Óptica:</strong> Utiliza pulsos de luz a través de un filamento de vidrio o plástico. Ofrece la mayor velocidad, ancho de banda y resistencia a interferencias. Esencial para backbone de red y conexiones de larga distancia.</li>
+                    </ul>
+                </div>
+                <div class="media-card">
+                    <h3>Medios no guiados (Inalámbricos)</h3>
+                    <p>Transmiten la información mediante ondas electromagnéticas que se propagan por el aire o el vacío sin un conductor físico.</p>
+                    <ul>
+                        <li><strong>Radiofrecuencia (Wi-Fi - Estándares 802.11):</strong> Para redes de área local inalámbricas (WLAN). Ofrece flexibilidad y movilidad pero puede ser susceptible a interferencias.</li>
+                        <li><strong>Microondas:</strong> Para enlaces punto a punto a larga distancia. Requiere línea de vista entre los dispositivos.</li>
+                        <li><strong>Infrarrojos:</strong> Comunicación de corto alcance y línea de vista. Poco utilizado en redes modernas.</li>
+                        <li><strong>Comunicación satelital:</strong> Para cobertura global donde la infraestructura terrestre no es viable. Alta latencia pero amplia cobertura.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusiones -->
+    <section id="conclusiones" class="conclusions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conclusiones</h2>
+            </div>
+            <div class="conclusion-points">
+                <p>El alistamiento de infraestructura tecnológica es un proceso crítico que depende en gran medida de una correcta planificación y comprensión de los conceptos de redes. La selección del sistema operativo debe estar alineada con los requisitos de la plataforma, priorizando la seguridad, la administrabilidad y el soporte de protocolos.</p>
+                <p>La interoperabilidad de las redes modernas es el resultado directo del trabajo de organizaciones de estandarización como la IEEE y la IETF, cuyos estándares garantizan que dispositivos de diferentes fabricantes puedan comunicarse eficazmente.</p>
+                <p>La suite de protocolos <strong>TCP/IP</strong> se consolida como el pilar fundamental de las comunicaciones digitales globales, mientras que el modelo <strong>OSI</strong> sigue siendo una referencia teórica indispensable para la educación y el diseño de sistemas de red.</p>
+                <p>La elección entre medios de transmisión <strong>guiados</strong> (fibra óptica, cobre) y <strong>no guiados</strong> (Wi-Fi, microondas) debe basarse en un análisis de requisitos de ancho de banda, distancia, seguridad, movilidad y coste, siendo común la implementación de una infraestructura híbrida que aproveche las ventajas de ambos.</p>
+                <p>En resumen, un dominio sólido de estos conceptos básicos de networking no es opcional, sino un requisito indispensable para cualquier equipo técnico involucrado en el despliegue exitoso de una infraestructura tecnológica.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Redesy<span>networking</span></div>
+                <div class="footer-links">
+                    <a href="#introduccion">Introducción</a>
+                    <a href="#conceptos-basicos">Conceptos Básicos</a>
+                    <a href="#sistema-operativo">Sistema Operativo</a>
+                    <a href="#organizaciones">Organizaciones</a>
+                    <a href="#protocolos">Protocolos</a>
+                    <a href="#medios-transmision">Medios</a>
+                    <a href="#conclusiones">Conclusiones</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 Fundamentos de Redes para Infraestructura Tecnológica. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para el menú móvil
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            mobileMenu.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Cerrar menú al hacer clic en un enlace (en dispositivos móviles)
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        navMenu.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Ajustar el menú al cambiar el tamaño de la ventana
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navMenu.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
